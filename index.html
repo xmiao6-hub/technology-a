@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Technology A</title>
+<meta name="claude:search" content="A dark, futuristic portfolio home page titled Technology A: three frosted-glass folders float over slowly drifting muted light, each with a scrolling title on its tab. Hovering opens the glass front and lifts a sheet; clicking goes to that project: an SVG specimen archive, an outdoor dining map of New York, and an interactive plant video work. Looks like a glassmorphism sci-fi interface or a tech studio index." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@200;300;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  @font-face { font-family: "Unbounded"; src: url("fonts/unbounded-300.woff2") format("woff2"); font-weight: 300; font-display: swap; }
+  :root {
+    --bg: #cfe3f6;
+    --ink: #13336b;
+    --dim: rgba(19,51,107,.6);
+    --hair: rgba(19,51,107,.14);
+    --w: min(1240px, calc(100vw - 2 * clamp(18px, 4vw, 48px)));
+  }
+  * { box-sizing: border-box; min-width: 0; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    background: linear-gradient(170deg, #eef6fd 0%, #d6e8f8 42%, #b9d6f0 100%) fixed; color: var(--ink);
+    font-family: "Sora", system-ui, sans-serif; font-weight: 300;
+    min-height: 100vh; display: flex; flex-direction: column; overflow-x: clip; position: relative;
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+  .mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 11px; letter-spacing: .08em; color: var(--dim); }
+
+  /* ---------- light field behind the glass (muted, no neon) ---------- */
+  .field { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+  .blob { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .7; will-change: transform; }
+  .b1 { width: 46vw; height: 46vw; left: 4vw;  top: 34vh; background: #9cc6ec; animation: d1 26s ease-in-out infinite; }
+  .b2 { width: 40vw; height: 40vw; left: 34vw; top: 46vh; background: #ffffff; animation: d2 30s ease-in-out infinite; }
+  .b3 { width: 42vw; height: 42vw; left: 60vw; top: 30vh; background: #8fb9e3; animation: d3 28s ease-in-out infinite; }
+  .b4 { width: 30vw; height: 30vw; left: 70vw; top: -10vh; background: #c4ddf3; opacity: .8; animation: d2 34s ease-in-out infinite reverse; }
+  @keyframes d1 { 50% { transform: translate(8vw, -6vh) scale(1.1); } }
+  @keyframes d2 { 50% { transform: translate(-6vw, -8vh) scale(.92); } }
+  @keyframes d3 { 50% { transform: translate(-8vw, 6vh) scale(1.08); } }
+  .grain {
+    position: fixed; inset: -50%; z-index: 1; pointer-events: none; opacity: .035;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .wrap { width: var(--w); margin: 0 auto; position: relative; z-index: 3; }
+
+  /* ---------- top bar ---------- */
+  header { padding-top: 22px; }
+  .tabs { display: flex; align-items: flex-end; height: 44px; }
+  .ftab {
+    position: relative; display: flex; align-items: center; gap: 10px; height: 34px; padding: 0 26px 0 16px; margin-right: -10px;
+    font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: .08em; color: var(--dim); text-decoration: none;
+    background: linear-gradient(180deg, rgba(255,255,255,.55), rgba(255,255,255,.2));
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255,255,255,.8); border-bottom: none;
+    border-radius: 12px 12px 0 0;
+    clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 100%, 0 100%);
+    box-shadow: inset 0 1px 0 #fff;
+    transition: height .25s ease, color .25s ease;
+  }
+  .ftab:hover, .ftab:focus-visible { height: 40px; color: var(--ink); outline: none; }
+  .ftab.on { z-index: 2; height: 44px; padding-right: 34px; color: var(--ink); font-family: "Sora", sans-serif; font-weight: 500; font-size: 13px; letter-spacing: .02em;
+    background: linear-gradient(180deg, rgba(255,255,255,.85), rgba(255,255,255,.45)); }
+  @keyframes blink { 50% { opacity: .15; } }
+  .ftab .yr { font-family: "JetBrains Mono", monospace; font-weight: 400; font-size: 11px; letter-spacing: .08em; color: var(--dim); padding-right: 10px; border-right: 1px solid var(--hair); }
+  .ftab.on i { width: 6px; height: 6px; border-radius: 50%; background: var(--ink); animation: blink 2s ease-in-out infinite; }
+
+  /* ---------- hero: one dominant line, everything else small ---------- */
+  .hero { padding: clamp(36px, 7vh, 80px) 0 clamp(28px, 5vh, 56px); text-align: center; }
+  .hero h1 {
+    margin: 0; padding-bottom: .08em;
+    font-family: "Unbounded", "Sora", sans-serif; font-weight: 300;
+    font-size: clamp(28px, 4.6vw, 66px); line-height: 1.05; letter-spacing: -.02em; white-space: nowrap;
+    color: #102c63;
+    text-shadow:
+      0 0 1px #ffffff,
+      0 0 10px rgba(255,255,255,.95),
+      0 0 24px rgba(255,255,255,.8),
+      0 14px 26px rgba(16,44,99,.22),
+      0 4px 6px rgba(16,44,99,.18);
+    position: relative; display: inline-block;
+  }
+  .hero h1::before {
+    content: ""; position: absolute; inset: -40% -12%; z-index: -1; pointer-events: none;
+    background: radial-gradient(closest-side, rgba(255,255,255,.95), rgba(255,255,255,.5) 45%, transparent);
+    filter: blur(6px);
+  }
+  .hero h1 em { font-style: normal; }
+  .hero .side { display: grid; gap: 14px; padding-bottom: 10px; border-left: 1px solid var(--hair); padding-left: 18px; }
+  .hero .side p { margin: 0; font-size: 14px; line-height: 1.55; color: var(--dim); }
+  .hero .side b { font-weight: 500; color: var(--ink); }
+
+  /* ---------- shelf ---------- */
+  main { flex: 1; display: flex; flex-direction: column; justify-content: center; padding-bottom: 6vh; }
+  .shelf { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3vw, 40px); padding: 34px 0 clamp(48px, 8vh, 96px); }
+  .project { text-decoration: none; color: inherit; display: grid; gap: 22px; outline: none; }
+
+  .folder { position: relative; aspect-ratio: 4 / 3.1; perspective: 1100px; transform-style: preserve-3d; transition: transform .4s ease; animation: float 7s ease-in-out infinite; animation-delay: var(--delay, 0s); }
+  @keyframes float { 50% { translate: 0 -8px; } }
+
+  /* shared glass recipe */
+  .glass {
+    background: linear-gradient(140deg, rgba(255,255,255,.62), rgba(255,255,255,.22) 45%, rgba(255,255,255,.4));
+    backdrop-filter: blur(22px) saturate(160%); -webkit-backdrop-filter: blur(22px) saturate(160%);
+    border: 1px solid rgba(255,255,255,.75);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.95),
+      inset 1px 0 0 rgba(255,255,255,.5),
+      inset 0 -1px 0 rgba(13,27,46,.06),
+      0 40px 70px -30px rgba(30,70,120,.35);
+  }
+
+  .back { position: absolute; inset: 11% 0 0 0; border-radius: 4px 22px 22px 22px; }
+  .tab {
+    position: absolute; left: 0; top: 0; height: calc(11% + 1px); width: 58%;
+    border-radius: 16px 16px 0 0; border-bottom: none;
+    display: flex; align-items: center; gap: 10px; padding: 0 16px; overflow: hidden;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.95), inset 1px 0 0 rgba(255,255,255,.5);
+  }
+  .tab .ticker { flex: 1; overflow: hidden; white-space: nowrap; font-family: "JetBrains Mono", monospace; font-size: 10.5px; letter-spacing: .08em; color: rgba(19,51,107,.8);
+    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+  .tab .ticker span { display: inline-block; padding-left: 100%; animation: ticker var(--speed, 12s) linear infinite; }
+  @keyframes ticker { to { transform: translateX(-100%); } }
+  .tab i { flex: none; width: 5px; height: 5px; border-radius: 50%; background: var(--ink); animation: blink 1.4s ease-in-out infinite; }
+
+  .sheet {
+    position: absolute; left: 7%; right: 7%; top: 17%; bottom: 10%;
+    border-radius: 12px; background: #ffffff; color: #13336b;
+    transition: transform .6s cubic-bezier(.2,.8,.2,1);
+    padding: 14px 16px; display: grid; align-content: start; gap: 8px;
+    box-shadow: 0 10px 30px -12px rgba(30,70,120,.35);
+  }
+  .sheet .row { display: flex; justify-content: space-between; font-family: "JetBrains Mono", monospace; font-size: 9.5px; letter-spacing: .08em; }
+  .sheet .ttl { margin: 34px 0 0; font-weight: 300; font-size: clamp(15px, 1.5vw, 20px); line-height: 1.15; letter-spacing: -.01em; }
+
+  .front {
+    position: absolute; inset: 36% 0 0 0; border-radius: 22px;
+    transform-origin: bottom center;
+    transition: transform .6s cubic-bezier(.2,.8,.2,1);
+    display: grid; grid-template-columns: 1fr auto; align-items: end; padding: 18px 20px; overflow: hidden;
+  }
+  .front::before { /* moving specular streak */
+    content: ""; position: absolute; inset: -40% auto -40% -60%; width: 40%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.7), transparent);
+    transform: rotate(18deg); transition: left 1.1s ease;
+  }
+  .front .num { font-weight: 200; font-size: clamp(54px, 6vw, 84px); line-height: .78; letter-spacing: -.05em; }
+  .front .go { display: flex; align-items: center; gap: 8px; padding-bottom: 6px; }
+  .front .go svg { width: 26px; height: 26px; border: 1px solid rgba(19,51,107,.3); border-radius: 50%; padding: 6px; transition: background .3s, color .3s; }
+  .front .meta { position: absolute; top: 14px; left: 20px; right: 20px; display: flex; justify-content: space-between; }
+
+  .project:hover .front, .project:focus-visible .front { transform: rotateX(-24deg); }
+  .project:hover .front::before, .project:focus-visible .front::before { left: 130%; }
+  .project:hover .front .go svg, .project:focus-visible .front .go svg { background: var(--ink); color: #ffffff; }
+  .project:hover .sheet, .project:focus-visible .sheet { transform: translateY(-20%); }
+  .project:hover .folder { animation-play-state: paused; }
+
+  .caption { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px; }
+  .caption .name { font-weight: 500; font-size: 18px; letter-spacing: .02em; }
+  .caption .line { height: 1px; background: var(--hair); position: relative; overflow: hidden; }
+  .caption .line::after { content: ""; position: absolute; inset: 0; background: var(--ink); transform: scaleX(0); transform-origin: left; transition: transform .5s ease; }
+  .project:hover .caption .line::after, .project:focus-visible .caption .line::after { transform: scaleX(1); }
+  .project:focus-visible .caption .name { text-decoration: underline; text-underline-offset: 6px; }
+
+  .p-1 .folder { --delay: 0s;    --speed: 14s; }
+  .p-2 .folder { --delay: -2.3s; --speed: 10s; }
+  .p-3 .folder { --delay: -4.6s; --speed: 12s; }
+
+
+  /* ---------- leave: frost the whole screen ---------- */
+  .frost { position: fixed; inset: 0; z-index: 20; pointer-events: none; opacity: 0;
+    backdrop-filter: blur(0px); -webkit-backdrop-filter: blur(0px); background: rgba(6,7,10,0); }
+  body.leaving .frost { opacity: 1; backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px); background: rgba(220,236,250,.7); transition: all .55s ease; }
+  .project.opening .front { transform: rotateX(-70deg); }
+  .project.opening .sheet { transform: translateY(-45%) scale(1.04); }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero .side { border-left: none; padding-left: 0; border-top: 1px solid var(--hair); padding-top: 14px; }
+    .shelf { grid-template-columns: minmax(0, 420px); justify-content: center; gap: 56px; }
+  }
+</style>
+</head>
+<body>
+  <div class="field"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i><i class="blob b4"></i></div>
+  <div class="grain"></div>
+  <div class="frost"></div>
+
+  <header>
+    <nav class="wrap tabs" aria-label="Files">
+      <a class="ftab on" href="./"><i></i><span class="yr">2026</span>Technology A</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <h1>Technology&nbsp;<em>A</em></h1>
+    </section>
+
+    <nav class="shelf wrap">
+      <a class="project p-1" href="project1/index.html">
+        <div class="folder">
+          <div class="back glass"></div>
+          <div class="tab glass"><i></i><div class="ticker"><span>BECOMING A MICROSCOPE TO CREATE NEW SECRETS — 104 SPECIMENS —</span></div></div>
+          <div class="sheet"><div class="row"><span>FILE 01</span><span>SVG · P5</span></div><p class="ttl">Becoming a Microscope to Create New Secrets</p></div>
+          <div class="front glass"><div class="meta mono"><span>T-A / 01</span><span>WK 2–5</span></div><span class="num">01</span><span class="go mono">ENTER<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+        </div>
+        <div class="caption"><span class="name">Project1</span><span class="line"></span><span class="mono">Symbols</span></div>
+      </a>
+
+      <a class="project p-2" href="project2/index.html">
+        <div class="folder">
+          <div class="back glass"></div>
+          <div class="tab glass"><i></i><div class="ticker"><span>NYC OUTDOOR DINING — SIDEWALK + ROADWAY MAP —</span></div></div>
+          <div class="sheet"><div class="row"><span>FILE 02</span><span>GEO · MAP</span></div><p class="ttl">NYC Outdoor Dining</p></div>
+          <div class="front glass"><div class="meta mono"><span>T-A / 02</span><span>NYC</span></div><span class="num">02</span><span class="go mono">ENTER<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+        </div>
+        <div class="caption"><span class="name">Project2</span><span class="line"></span><span class="mono">Map</span></div>
+      </a>
+
+      <a class="project p-3" href="project3/index.html">
+        <div class="folder">
+          <div class="back glass"></div>
+          <div class="tab glass"><i></i><div class="ticker"><span>ENCYCLOPEDIA OF PLANT EMOTIONS — 植物情绪百科 —</span></div></div>
+          <div class="sheet"><div class="row"><span>FILE 03</span><span>VIDEO · CV</span></div><p class="ttl">Encyclopedia of Plant Emotions</p></div>
+          <div class="front glass"><div class="meta mono"><span>T-A / 03</span><span>CAMERA</span></div><span class="num">03</span><span class="go mono">ENTER<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+        </div>
+        <div class="caption"><span class="name">Project3</span><span class="line"></span><span class="mono">Video</span></div>
+      </a>
+    </nav>
+  </main>
+
+
+<script>
+{
+
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // glass tilts slightly toward the pointer
+  document.querySelectorAll('.project').forEach(a => {
+    const f = a.querySelector('.folder');
+    if (!still) {
+      a.addEventListener('pointermove', e => {
+        const r = f.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        f.style.transform = `rotateY(${x * 8}deg) rotateX(${-y * 6}deg)`;
+      });
+      a.addEventListener('pointerleave', () => { f.style.transform = ''; });
+    }
+    a.addEventListener('click', e => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+      e.preventDefault();
+      a.classList.add('opening');
+      document.body.classList.add('leaving');
+      setTimeout(() => { location.href = a.getAttribute('href'); }, 600);
+    });
+  });
+  addEventListener('pageshow', () => {
+    document.body.classList.remove('leaving');
+    document.querySelectorAll('.opening').forEach(el => el.classList.remove('opening'));
+  });
+}
+</script>
+</body>
+</html>
